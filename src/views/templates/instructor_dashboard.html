@@ -41,8 +41,14 @@
                             </div>
                             <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
                                 <small class="text-muted">Enrolled: {{ course.enrollments|length }}</small>
-                                <form method="POST" action="{{ url_for('course.delete_course', course_id=course.id) }}">
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+<div class="d-flex gap-2">
+                                            <a href="{{ url_for('quiz.course_quizzes', course_id=course.id) }}" class="btn btn-primary btn-sm">Quizzes</a>
+                                            <form method="POST" action="{{ url_for('course.delete_course', course_id=course.id) }}">
+                                                <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                            </form>
+                                        </div>
+
+
                                 </form>
                             </div>
                         </div>

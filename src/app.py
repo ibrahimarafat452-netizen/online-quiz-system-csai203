@@ -24,7 +24,9 @@ def create_app(test_config=None):
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(course_bp)
-
+    from controllers.quiz_controller import quiz_bp
+    import models.quiz
+    app.register_blueprint(quiz_bp)
     @app.route("/")
     def index():
         return redirect(url_for("auth.login_page"))
