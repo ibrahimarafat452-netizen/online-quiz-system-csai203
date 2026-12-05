@@ -45,3 +45,13 @@ class QuestionVersion(db.Model):
     correct_option = db.Column(db.String(50), nullable=False)
     points = db.Column(db.Integer, default=1, nullable=False)
     saved_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    class QuizAttempt(db.Model):
+        __tablename__ = 'quiz_attempts'
+        id = db.Column(db.Integer, primary_key=True)
+        quiz_id = db.Column(db.Integer, db.ForeignKey('quizzes.id'), nullable=False)
+        student_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+        score = db.Column(db.Float, nullable=True)
+        status = db.Column(db.String(50), default='In Progress')
+        started_at = db.Column(db.DateTime, default=datetime.utcnow)
+        submitted_at = db.Column(db.DateTime, nullable=True)
